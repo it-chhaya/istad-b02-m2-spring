@@ -1,13 +1,15 @@
 package kh.edu.istad.restapi.controller;
 
+import kh.edu.istad.restapi.dto.UserCreateRequest;
+import kh.edu.istad.restapi.dto.UserResponse;
+import kh.edu.istad.restapi.dto.UserUpdateRequest;
 import kh.edu.istad.restapi.model.User;
 import kh.edu.istad.restapi.repository.UserRepository;
 import kh.edu.istad.restapi.service.UserService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -19,13 +21,46 @@ public class UserController {
 
     private final UserService userService;
 
+
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @DeleteMapping("/{id}")
+    public void deleteById(@PathVariable UUID id) {
+        userService.deleteById(id);
+    }
+
+
+    @PutMapping("/{id}")
+    public UserResponse updateById(
+            @PathVariable UUID id,
+            @RequestBody UserUpdateRequest userUpdateRequest
+            ) {
+        return userService.updateById(id, userUpdateRequest);
+    }
+
+
+    @ResponseStatus(HttpStatus.CREATED)
+    @PostMapping
+    public UserResponse create(@RequestBody UserCreateRequest userCreateRequest) {
+        return userService.create(userCreateRequest);
+    }
+
+
+    @GetMapping("/paging")
+    public Page<UserResponse> getAllWithPaging(
+            @RequestParam(required = false, defaultValue = "0") int pageNumber,
+            @RequestParam(required = false, defaultValue = "25") int pageSize
+    ) {
+        return userService.getAllWithPaging(pageNumber, pageSize);
+    }
+
+
     @GetMapping
-    public List<User> getAll() {
+    public List<UserResponse> getAll() {
         return userService.getAll();
     }
 
     @GetMapping("/{id}")
-    public User getById(@PathVariable UUID id) {
+    public UserResponse getById(@PathVariable UUID id) {
         return userService.getById(id);
     }
 
