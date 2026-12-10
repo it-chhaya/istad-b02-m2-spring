@@ -62,7 +62,7 @@ public class UserServiceImpl implements UserService {
                 .ifPresent(user -> {
                     throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
                 });*/
-        if (userRepository.existsByUsername(userCreateRequest.username())) {
+        if (userRepository.checkUsername(userCreateRequest.username())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
         }
 
