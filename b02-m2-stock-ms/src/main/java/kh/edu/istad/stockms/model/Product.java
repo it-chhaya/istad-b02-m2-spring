@@ -25,13 +25,14 @@ public class Product {
     private String description;
 
     @Column(nullable = false)
-    private BigDecimal price;
-
-    @Column(nullable = false)
-    private Integer quantity;
+    private BigDecimal priceOut;
 
     @Column(nullable = false)
     private Boolean isAvailable;
+
+    private Integer alertQuantity;
+
+    private String unitOfMeasure; // ផ្ទុកខ្នាតដែលតូចជាងគេ
 
     @ManyToOne
     private Category category; // category_id
