@@ -1,5 +1,6 @@
 package kh.edu.istad.restapi.controller;
 
+import jakarta.validation.Valid;
 import kh.edu.istad.restapi.dto.UserCreateRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
 import kh.edu.istad.restapi.dto.UserUpdateRequest;
@@ -40,7 +41,10 @@ public class UserController {
 
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
-    public UserResponse create(@RequestBody UserCreateRequest userCreateRequest) {
+    public UserResponse create(
+            @Valid
+            @RequestBody
+            UserCreateRequest userCreateRequest) {
         return userService.create(userCreateRequest);
     }
 

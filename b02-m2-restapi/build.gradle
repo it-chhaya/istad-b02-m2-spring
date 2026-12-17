@@ -20,6 +20,9 @@ repositories {
 
 dependencies {
 
+    // validation
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
     // swagger-ui
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
 

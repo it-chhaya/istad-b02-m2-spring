@@ -15,6 +15,13 @@ public class CategoryRepositoryTest {
     private CategoryRepository categoryRepository;
 
     @Test
+    void testUpdateCategoryIcon() {
+        Integer id = 1;
+        String icon = "electronics.png";
+        categoryRepository.updateCategoryIcon(id, icon);
+    }
+
+    @Test
     void testFilterCategories() {
         String name = "nic";
         Sort sort = Sort.by(Sort.Direction.DESC,"id", "name");
